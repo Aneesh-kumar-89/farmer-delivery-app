@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Delivery - Fresh Produce Marketplace</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #2E7D32;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .status-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #4CAF50;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .product-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2E7D32;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            color: #4CAF50;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .organic-badge {
+            background: #4CAF50;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #45a049;
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #333;
+            border: 2px solid #4CAF50;
+        }
+
+        .btn-secondary:hover {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+
+        .error {
+            background: #ffebee;
+            color: #c62828;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+        }
+
+        .login-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .login-form {
+            display: flex;
+            gap: 1rem;
+            align-items: end;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+
+        .stat-label {
+            color: #666;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">🌾 Farmer Delivery</div>
+            <div class="nav-links">
+                <a href="#products">Products</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <h1>Fresh Produce from Local Farmers</h1>
+            <p>Connect directly with farmers in your area for the freshest organic produce</p>
+        </div>
+
+        <!-- API Connection Status -->
+        <div class="status-card">
+            <div class="status-indicator">
+                <div class="status-dot"></div>
+                <h3>Backend API Status</h3>
+            </div>
+            <div id="api-status">Checking connection...</div>
+        </div>
+
+        <!-- Login Section -->
+        <div class="login-section">
+            <h3>Quick Login (Test Your Backend)</h3>
+            <div class="login-form">
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" value="customer@test.com" placeholder="Enter email">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" value="customer123" placeholder="Enter password">
+                </div>
+                <button class="btn" onclick="login()">Login</button>
+                <button class="btn btn-secondary" onclick="loadProducts()">Browse Products</button>
+            </div>
+            <div id="login-status"></div>
+        </div>
+
+        <!-- Platform Stats -->
+        <div class="stats-grid" id="stats-grid" style="display: none;">
+            <div class="stat-card">
+                <div class="stat-number" id="users-count">-</div>
+                <div class="stat-label">Total Users</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="products-count">-</div>
+                <div class="stat-label">Products Available</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="orders-count">-</div>
+                <div class="stat-label">Orders Processed</div>
+            </div>
+        </div>
+
+        <!-- Products Section -->
+        <div id="products-section">
+            <h2>Available Products</h2>
+            <div id="products-container" class="products-grid">
+                <div class="loading">Loading products from your backend...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Your working backend API
+        const API_BASE_URL = 'http://localhost:8002';
+        let authToken = null;
+
+        // Check API health on page load
+        async function checkApiHealth() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/health`);
+                const data = await response.json();
+                
+                document.getElementById('api-status').innerHTML = `
+                    <strong>✅ Connected!</strong><br>
+                    Status: ${data.status}<br>
+                    Database: ${data.database}<br>
+                    Users: ${data.users} | Products: ${data.products} | Orders: ${data.orders}<br>
+                    <small>Last checked: ${new Date(data.timestamp).toLocaleString()}</small>
+                `;
+
+                // Show stats
+                document.getElementById('stats-grid').style.display = 'grid';
+                document.getElementById('users-count').textContent = data.users;
+                document.getElementById('products-count').textContent = data.products;
+                document.getElementById('orders-count').textContent = data.orders;
+
+            } catch (error) {
+                document.getElementById('api-status').innerHTML = `
+                    <div class="error">❌ Cannot connect to backend API<br>
+                    Error: ${error.message}<br>
+                    Make sure your backend is running on http://localhost:8002</div>
+                `;
+            }
+        }
+
+        // Login function
+        async function login() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const statusDiv = document.getElementById('login-status');
+
+            if (!email || !password) {
+                statusDiv.innerHTML = '<div class="error">Please enter email and password</div>';
+                return;
+            }
+
+            try {
+                statusDiv.innerHTML = 'Logging in...';
+                
+                const response = await fetch(`${API_BASE_URL}/api/v1/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    authToken = data.access_token;
+                    
+                    // Get user info
+                    const userResponse = await fetch(`${API_BASE_URL}/api/v1/auth/me`, {
+                        headers: {
+                            'Authorization': `Bearer ${authToken}`
+                        }
+                    });
+                    
+                    const userData = await userResponse.json();
+                    
+                    statusDiv.innerHTML = `
+                        <div style="background: #e8f5e8; color: #2e7d32; padding: 1rem; border-radius: 5px; margin-top: 1rem;">
+                            ✅ <strong>Login Successful!</strong><br>
+                            Welcome ${userData.first_name} ${userData.last_name}<br>
+                            Role: ${userData.role}<br>
+                            <small>Token received and stored</small>
+                        </div>
+                    `;
+                    
+                    // Load products after successful login
+                    loadProducts();
+                } else {
+                    const errorData = await response.json();
+                    statusDiv.innerHTML = `<div class="error">Login failed: ${errorData.detail}</div>`;
+                }
+            } catch (error) {
+                statusDiv.innerHTML = `<div class="error">Login error: ${error.message}</div>`;
+            }
+        }
+
+        // Load products
+        async function loadProducts() {
+            const container = document.getElementById('products-container');
+            container.innerHTML = '<div class="loading">Loading products...</div>';
+
+            try {
+                const headers = {};
+                if (authToken) {
+                    headers['Authorization'] = `Bearer ${authToken}`;
+                }
+
+                const response = await fetch(`${API_BASE_URL}/api/v1/products`, { headers });
+                const products = await response.json();
+
+                if (products.length === 0) {
+                    container.innerHTML = '<div class="loading">No products available yet. Farmers can add products through the API!</div>';
+                    return;
+                }
+
+                container.innerHTML = products.map(product => `
+                    <div class="product-card">
+                        <div class="product-name">${product.name}</div>
+                        ${product.is_organic ? '<span class="organic-badge">🌱 Organic</span>' : ''}
+                        <p>${product.description || 'Fresh produce from local farmers'}</p>
+                        <div class="product-price">$${product.price_per_unit}/${product.unit}</div>
+                        <p><strong>Available:</strong> ${product.quantity_available} ${product.unit}</p>
+                        <button class="btn" onclick="addToCart(${product.id})">Add to Cart</button>
+                    </div>
+                `).join('');
+
+            } catch (error) {
+                container.innerHTML = `<div class="error">Error loading products: ${error.message}</div>`;
+            }
+        }
+
+        // Add to cart (placeholder)
+        function addToCart(productId) {
+            alert(`Product ${productId} added to cart! (This would integrate with your order system)`);
+        }
+
+        // Initialize page
+        window.onload = function() {
+            checkApiHealth();
+            loadProducts();
+        };
+
+        // Auto-refresh API status every 30 seconds
+        setInterval(checkApiHealth, 30000);
+    </script>
+</body>
+</html>
